@@ -15,12 +15,14 @@ namespace EmployeeAPI.Controllers
             _repository = repository;
         }
 
+        //get all records 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Employee>>> GetEmployees()
         {
             return Ok(await _repository.GetAllAsync());
         }
-       
+
+        //get record by id
         [HttpGet("{id}")]
         public async Task<ActionResult<Employee>> GetEmployee(int id)
         {
@@ -29,6 +31,7 @@ namespace EmployeeAPI.Controllers
             return Ok(emp);
         }
 
+        //create new record
         [HttpPost]
         public async Task<ActionResult<Employee>> CreateEmployee(Employee employee)
         {
@@ -36,6 +39,7 @@ namespace EmployeeAPI.Controllers
             return CreatedAtAction(nameof(GetEmployee), new { id = created.Id }, created);
         }
 
+        //update existing record
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateEmployee(int id, Employee employee)
         {
@@ -44,6 +48,7 @@ namespace EmployeeAPI.Controllers
             return NoContent();
         }
 
+        //delete record by id
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteEmployee(int id)
         {
